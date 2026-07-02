@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{/fragments/head :: head }"></head>
+<body>
+<header th:replace="~{/fragments/navbar :: header}"></header>
+
+<style>
+    body {
+        background-color: #0f111a;
+        color: #e2e8f0;
+    }
+    .card-custom {
+        background: #1a1d29;
+        border: 1px solid #2d3142;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+    .custom-gradient-text {
+        background: linear-gradient(135deg, #a855f7, #3b82f6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .form-control {
+        background-color: #25293c;
+        border: 1px solid #363b54;
+        color: #ffffff;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+    }
+    .form-control:focus {
+        background-color: #25293c;
+        border-color: #a855f7;
+        box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.25);
+        color: #ffffff;
+    }
+    .form-control::placeholder {
+        color: #626980;
+    }
+    .btn-custom-purple {
+        background: linear-gradient(135deg, #8b5cf6, #6366f1);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-custom-purple:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+        color: white;
+    }
+</style>
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card card-custom p-4 p-md-5">
+                <h2 class="mb-4 fw-bold custom-gradient-text text-center">Register New Student</h2>
+
+                <form th:method="post" th:object="${student}" th:action="@{/student/register}">
+
+                    <div class="mb-3">
+                        <label for="name" class="form-label text-secondary fw-semibold">Student Name</label>
+                        <input type="text" id="name" th:field="*{name}" placeholder="Mohamed Abdullahi" class="form-control"/>
+                        <p th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="text-danger small mt-1"></p>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label text-secondary fw-semibold">Student Email</label>
+                        <input type="email" id="email" th:field="*{email}" placeholder="example@just.edu.so" class="form-control"/>
+                        <p th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="text-danger small mt-1"></p>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="city" class="form-label text-secondary fw-semibold">City</label>
+                            <input type="text" id="city" th:field="*{address.city}" placeholder="Mogadishu" class="form-control"/>
+                            <p th:if="${#fields.hasErrors('address.city')}" th:errors="*{address.city}" class="text-danger small mt-1"></p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="street" class="form-label text-secondary fw-semibold">Street</label>
+                            <input type="text" id="street" th:field="*{address.street}" placeholder="Wadada Maka Al Mukarama" class="form-control"/>
+                            <p th:if="${#fields.hasErrors('address.street')}" th:errors="*{address.street}" class="text-danger small mt-1"></p>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="courses" class="form-label text-secondary fw-semibold">Courses</label>
+                        <input type="text" id="courses" th:field="*{courses}" placeholder="Java, Bootstrap, Spring Boot" class="form-control"/>
+                        <p th:if="${#fields.hasErrors('courses')}" th:errors="*{courses}" class="text-danger small mt-1"></p>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-custom-purple py-2 fw-bold">Register Student</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{/fragments/footer :: footer}"></footer>
+</body>
+</html>

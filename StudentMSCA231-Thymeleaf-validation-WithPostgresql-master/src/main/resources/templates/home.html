@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{/fragments/head :: head }"></head>
+<body>
+<header th:replace="~{/fragments/navbar :: header}"></header>
+
+<style>
+    body {
+        background-color: #0f111a;
+        color: #e2e8f0;
+    }
+    .custom-gradient-text {
+        background: linear-gradient(135deg, #a855f7, #3b82f6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .btn-custom-purple {
+        background: linear-gradient(135deg, #8b5cf6, #6366f1);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-custom-purple:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+        color: white;
+    }
+    .card-custom {
+        background: #1a1d29;
+        border: 1px solid #2d3142;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+    .table-dark-custom {
+        --bs-table-bg: #1a1d29;
+        --bs-table-hover-bg: #222638;
+        color: #e2e8f0;
+    }
+    .table-dark-custom thead th {
+        background-color: #141622;
+        color: #94a3b8 !important;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        letter-spacing: 0.05em;
+        padding: 16px;
+        border-bottom: 2px solid #2d3142;
+    }
+    .table-dark-custom tbody td {
+        padding: 16px;
+        border-bottom: 1px solid #2d3142;
+    }
+    .btn-action-edit {
+        color: #3b82f6;
+        border-color: rgba(59, 130, 246, 0.4);
+        border-radius: 6px;
+    }
+    .btn-action-edit:hover {
+        background-color: #3b82f6;
+        color: white;
+    }
+    .btn-action-delete {
+        color: #ef4444;
+        border-color: rgba(239, 68, 68, 0.4);
+        border-radius: 6px;
+    }
+    .btn-action-delete:hover {
+        background-color: #ef4444;
+        color: white;
+    }
+    .alert-custom {
+        background-color: #1e293b;
+        border-left: 4px solid #06b6d4;
+        color: #38bdf8;
+        border-radius: 8px;
+    }
+</style>
+
+<div class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold custom-gradient-text mb-0">Students List</h2>
+        <a th:href="@{/student/form}" class="btn btn-custom-purple btn-sm fw-semibold px-3 py-2">+ Register New Student</a>
+    </div>
+
+    <div th:if="${message}" class="alert alert-custom p-3 small" th:utext="${message}"></div>
+
+    <div class="card card-custom overflow-hidden">
+        <table th:if="${not #lists.isEmpty(students)}" class="table table-hover table-dark-custom align-middle mb-0">
+            <thead>
+            <tr>
+                <th class="ps-4">ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th class="text-end pe-4">Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="student : ${students}">
+                <td class="ps-4 fw-bold text-info" th:text="${student.id}"></td>
+                <td class="fw-semibold" th:text="${student.name}"></td>
+                <td th:text="${student.email}" class="text-muted"></td>
+                <td class="text-end pe-4">
+                    <div class="d-inline-flex gap-2">
+                        <a th:href="@{/student/edit/{id}(id=${student.id})}" class="btn btn-outline-primary btn-sm btn-action-edit">
+                            ✏️ Edit
+                        </a>
+                        <form th:action="@{/student/delete/{id}(id=${student.id})}" th:method="post" class="m-0">
+                            <button type="submit" class="btn btn-outline-danger btn-sm btn-action-delete">🗑️ Delete</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div th:if="${#lists.isEmpty(students)}" class="p-5 text-center text-muted">
+            <p class="mb-0 fs-5">No Students found in the database.</p>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{/fragments/footer :: footer}"></footer>
+</body>
+</html>
